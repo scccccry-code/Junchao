@@ -1,0 +1,49 @@
+[gd_scene load_steps=2 format=3 uid="uid://potatolike_settings_panel"]
+
+[ext_resource type="Script" path="res://scripts/settings_panel.gd" id="1_settings"]
+
+[node name="SettingsPanel" type="Panel"]
+visible = false
+process_mode = 3
+offset_left = 410.0
+offset_top = 160.0
+offset_right = 870.0
+offset_bottom = 520.0
+script = ExtResource("1_settings")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 24.0
+offset_right = 432.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Settings"
+
+[node name="LanguageLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 120.0
+offset_right = 190.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 22
+text = "Language"
+
+[node name="LanguageOption" type="OptionButton" parent="."]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 116.0
+offset_right = 390.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 20
+
+[node name="CloseButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 260.0
+offset_right = 330.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 22
+text = "Close"

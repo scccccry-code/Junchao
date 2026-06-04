@@ -1,0 +1,120 @@
+extends Node
+
+signal language_changed
+
+var language := "zh"
+
+var texts: Dictionary = {
+	"en": {
+		"game_title": "Mycelial Tide",
+		"subtitle": "Mutant Spore Survival Prototype 0.3",
+		"menu_header": "HUMAN CONTINUITY ARCHIVE // BIOLOGICAL EXCEPTION FILE",
+		"profile_title": "SUBJECT FILE: M-00 / RELUCTANT HOST",
+		"profile_body": "STATUS: PARTIALLY UNTOUCHED\nCAUSE: CHILDHOOD FUNGAL AVERSION\nMISSION: CROSS INFECTED ZONES\nRISK: WEAPONIZED ASSIMILATION",
+		"signal_title": "GLOBAL MYCELIUM OCCUPANCY",
+		"signal_body": "SURFACE NETWORK: 98.7%\nOCEAN BLOOM: DETECTED\nAIRBORNE SPORES: PERMANENT\nHUMAN RESPONSE: ONE REMAINING VECTOR",
+		"threat_bar": "THREAT █████████████░ MAX",
+		"start_run": "Start Run",
+		"settings": "Settings",
+		"quit": "Quit",
+		"hint": "WASD Move | Auto Fire | Harvest Spores | Survive the Fungal Tide",
+		"settings_title": "Settings",
+		"language": "Language",
+		"english": "English",
+		"chinese": "中文",
+		"close": "Close",
+		"pause": "Archive Paused",
+		"resume": "Resume",
+		"restart": "Restart",
+		"main_menu": "Main Menu",
+		"current_stats": "Current Stats",
+		"items": "Items",
+		"no_items": "No items yet",
+		"hp": "HP",
+		"level": "Level",
+		"xp": "Spore XP",
+		"time": "Time",
+		"kills": "Purged",
+		"damage_stat": "Damage",
+		"attack_speed_stat": "Attack Speed",
+		"move_speed_stat": "Move Speed",
+		"armor_stat": "Armor",
+		"pickup_range_stat": "Harvest Range",
+		"victory": "Breakthrough Logged",
+		"defeat": "Assimilation Failure",
+		"choose_upgrade": "Select Assimilation Vector",
+		"damage": "Sterile Rounds",
+		"damage_body": "Damage +15%",
+		"attack_speed": "Rapid Culture",
+		"attack_speed_body": "Attack speed +15%",
+		"max_health": "Resistant Flesh",
+		"max_health_body": "Max HP +15",
+		"move_speed": "Clean Footing",
+		"move_speed_body": "Move speed +22",
+		"pickup_range": "Spore Siphon",
+		"pickup_range_body": "Harvest range +36",
+		"armor": "Chitin Plate",
+		"armor_body": "Armor +1"
+	},
+	"zh": {
+		"game_title": "菌潮",
+		"subtitle": "变异孢子生存原型 0.3",
+		"menu_header": "人类延续档案 // 生物学例外个体",
+		"profile_title": "对象档案：M-00 / 抗拒宿主",
+		"profile_body": "状态：部分未感染\n成因：幼年起抗拒蘑菇与真菌\n任务：穿越感染区\n风险：武器化同化",
+		"signal_title": "全球菌丝占据率",
+		"signal_body": "地表网络：98.7%\n海洋菌华：已确认\n气载孢子：永久化\n人类回应：仅剩一名载体",
+		"threat_bar": "威胁 █████████████░ 极高",
+		"start_run": "开始游戏",
+		"settings": "设置",
+		"quit": "退出",
+		"hint": "WASD 移动 | 自动攻击 | 收集孢子经验 | 在菌潮中存活",
+		"settings_title": "设置",
+		"language": "语言",
+		"english": "English",
+		"chinese": "中文",
+		"close": "关闭",
+		"pause": "档案冻结",
+		"resume": "继续游戏",
+		"restart": "再来一局",
+		"main_menu": "回到主菜单",
+		"current_stats": "当前属性",
+		"items": "道具",
+		"no_items": "暂无道具",
+		"hp": "生命",
+		"level": "等级",
+		"xp": "孢子经验",
+		"time": "时间",
+		"kills": "净化数量",
+		"damage_stat": "伤害",
+		"attack_speed_stat": "攻击速度",
+		"move_speed_stat": "移动速度",
+		"armor_stat": "护甲",
+		"pickup_range_stat": "收集范围",
+		"victory": "阶段突破",
+		"defeat": "同化失控",
+		"choose_upgrade": "选择同化方向",
+		"damage": "灭菌弹药",
+		"damage_body": "伤害 +15%",
+		"attack_speed": "快速培养",
+		"attack_speed_body": "攻速 +15%",
+		"max_health": "抗性血肉",
+		"max_health_body": "最大生命 +15",
+		"move_speed": "洁净步伐",
+		"move_speed_body": "移动速度 +22",
+		"pickup_range": "孢子虹吸",
+		"pickup_range_body": "收集范围 +36",
+		"armor": "几丁质甲壳",
+		"armor_body": "护甲 +1"
+	}
+}
+
+func set_language(value: String) -> void:
+	if value != "en" and value != "zh":
+		return
+
+	language = value
+	language_changed.emit()
+
+func text_for(key: String) -> String:
+	return texts.get(language, texts["en"]).get(key, key)

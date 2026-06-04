@@ -1,0 +1,10 @@
+.godot/
+.import/
+export.cfg
+
+# Local editor caches
+
+# OS/editor noise
+Thumbs.db
+.DS_Store
+.vscode/
